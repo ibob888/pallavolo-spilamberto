@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A.S.D. Pallavolo Spilamberto</title>
+<style>
+body { font-family: sans-serif; margin: 0; background: #f0f4f9; color: #1a202c; }
+header { background: #00338d; color: #fff; padding: 20px; text-align: center; }
+.wrap { max-width: 920px; margin: 20px auto; padding: 0 15px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 20px; }
+.btn { background: #fff; border: 2px solid #00338d; color: #00338d; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; text-align: left; }
+.btn.on { background: #00338d; color: #fff; }
+.box { background: #fff; padding: 20px; border-radius: 10px; border-top: 5px solid #00338d; }
+.tabs button { background: #e6eefc; border: none; padding: 10px 15px; margin: 0 5px 5px 0; border-radius: 6px; font-weight: bold; color: #00338d; cursor: pointer; }
+.tabs button.on { background: #00338d; color: #fff; }
+table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 0.9rem; }
+th { background: #00338d; color: #fff; padding: 8px; text-align: left; }
+td { padding: 8px; border-bottom: 1px solid #ddd; }
+.spila { background: #e6eefc; font-weight: bold; color: #00338d; }
+</style>
+</head>
+<body>
+<header><h1>🏐 A.S.D. Pallavolo Spilamberto</h1><p>Stagione 2026/2027 • Dati Aggiornati in Automatico</p></header>
+<div class="wrap">
+  <div class="grid" id="menu"></div>
+  <div class="box" id="view">Caricamento dati ufficiali in corso...</div>
+</div>
+<script>
+const extra = [
+  { id: "avv", nome: "Avviamento alla pallavolo", sub: "Attività promozionale", ago: false, info: "Corso base per imparare i fondamentali della pallavolo giocando." },
+  { id: "pic", nome: "Piccolissimi", sub: "Giocomotricità e minivolley", ago: false, info: "Primi passi con la palla in allegria." }
+];
+let tutte = [], idx = 0, tab = 0;
+
+async function avvia() {
+  try {
+    const r = await fetch("dati.json?t=" + Date.now());
+    const ago = await r.json();
+    tutte = [...ago.map(x => ({...x, ago: true})), ...extra];
+  } catch(e) {
+    tutte = extra;
+  }
+  disegna();
+}
+
+function disegna() {
+  document.getElementById("menu").innerHTML = tutte.map((x, k) => `<button class="btn ${k===idx?'on':''}" onclick="idx=${k};tab=0;disegna()">${x.nome}<br><small>${x.sub}</small></button>`).join("");
+  const x = tutte[idx];
+  let h = `<h2>${x.nome}</h2><p><strong>${x.sub}</strong></p>`;
+  if (x.ago) {
+    h += `<div class="tabs"><button class="${tab===0?'on':''}" onclick="tab=0;disegna()">🏆 Classifica / Dati 1</button><button class="${tab===1?'on':''}" onclick="tab=1;disegna()">📅 Calendario / Dati 2</button><button class="${tab===2?'on':''}" onclick="tab=2;disegna()">📰 News</button><button class="${tab===3?'on':''}" onclick="tab=3;disegna()">📸 Foto</button></div>`;
+    if (tab === 0 || tab === 1) {
+      const tbl = (x.tabelle && x.tabelle[tab]) ? x.tabelle[tab] : null;
+      h += tbl ? `<table>${tbl.map((r, ri) => `<tr class="${r.join(' ').toLowerCase().includes('spilamberto')?'spila':''}">${r.map(c => ri===0?`<th>${c}</th>`:`<td>${c}</td>`).join("")}</tr>`).join("")}</table>` : `<p>In attesa del primo aggiornamento automatico del robottino.</p>`;
+    }
+    if (tab === 2) h += `<p style="background:#f0f4f9;padding:15px;border-left:4px solid #00338d">Aggiornamenti e cronache dal campo dell'A.S.D. Pallavolo Spilamberto!</p>`;
+    if (tab === 3) h += `<p>📸 Spazio galleria fotografica della squadra.</p>`;
+  } else {
+    h += `<div class="tabs"><button class="${tab===0?'on':''}" onclick="tab=0;disegna()">ℹ️ Info</button><button class="${tab===1?'on':''}" onclick="tab=1;disegna()">📸 Foto</button></div>`;
+    h += tab === 0 ? `<p>${x.info}</p>` : `<p>📸 Galleria foto del corso.</p>`;
+  }
+  document.getElementById("view").innerHTML = h;
+}
+avvia();
+</script>
+</body>
+</html>

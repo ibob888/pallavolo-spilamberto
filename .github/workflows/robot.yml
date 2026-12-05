@@ -1,0 +1,26 @@
+name: Aggiorna Classifiche Spilamberto
+
+on:
+  schedule:
+    - cron: '0 6,21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install beautifulsoup4
+      - run: python aggiorna.py
+      - run: |
+          git config user.name "Robottino Spilamberto"
+          git config user.email "bot@https://github.com"
+          git add dati.json
+          git commit -m "Aggiornamento automatico classifiche" || exit 0
+          git push
