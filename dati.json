@@ -1,0 +1,63 @@
+[
+  {
+    "id": "1div",
+    "nome": "1ª Divisione Femminile (FIPAV)",
+    "sub": "IGC Pallavolo Spilamberto • Girone A",
+    "url": "https://fipav.mo.it",
+    "tabelle": []
+  },
+  {
+    "id": "2div",
+    "nome": "2ª Divisione Femminile (FIPAV)",
+    "sub": "Emilbronzo 2000 Spilamberto • Girone B",
+    "url": "https://fipav.mo.it",
+    "tabelle": []
+  },
+  {
+    "id": "3div",
+    "nome": "3ª Divisione Femminile (FIPAV)",
+    "sub": "BPER Pallavolo Spilamberto • Girone B",
+    "url": "https://fipav.mo.it",
+    "tabelle": []
+  },
+  {
+    "id": "u17",
+    "nome": "Under 17 Femminile (FIPAV)",
+    "sub": "IGC Pallavolo Spilamberto • Girone C",
+    "url": "https://fipav.mo.it",
+    "tabelle": []
+  },
+  {
+    "id": "u15",
+    "nome": "Under 15 (CSI)",
+    "sub": "IGC Pallavolo Spilamberto • Girone B",
+    "url": "https://centrosportivoitaliano.it",
+    "tabelle": [
+      [
+        "Errore lettura: HTTP Error 403: Forbidden"
+      ]
+    ]
+  },
+  {
+    "id": "u13",
+    "nome": "Under 13 (CSI)",
+    "sub": "BPER Pallavolo Spilamberto • Girone C",
+    "url": "https://centrosportivoitaliano.it",
+    "tabelle": [
+      [
+        "Errore lettura: HTTP Error 403: Forbidden"
+      ]
+    ]
+  },
+  {
+    "id": "u11",
+    "nome": "Under 11 (CSI)",
+    "sub": "Pallavolo Spilamberto • Girone B",
+    "url": "https://centrosportivoitaliano.it",
+    "tabelle": [
+      [
+        "Errore lettura: HTTP Error 403: Forbidden"
+      ]
+    ]
+  }
+]
